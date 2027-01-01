@@ -7,7 +7,11 @@ test('Verify user is able to successfully submit the Contact Us form with a file
     await page.goto('https://automationexercise.com/');
 
     //Address the the consent iFrame
-    await page.getByRole("button", {name: "Consent"}).click();
+    //If the consent button is visible then click it and continue - had to put this in because the consent button was not appearing in git and failing the pipeline
+    const consentButton = await page.getByRole("button", {name: "Consent"});
+    if (await consentButton.isVisible()) {
+        await consentButton.click();
+    }
 
     await page.getByText('Contact us').click();
 
@@ -27,7 +31,8 @@ test('Verify user is able to successfully submit the Contact Us form with a file
     await page.locator("//textarea[@data-qa='message']").fill("This is a test message for form submission");
 
     //Aware that the path is only for my mac and need to create a path that the test can run on anyone's machine
-    await page.locator("//input[@name='upload_file']").setInputFiles("/Users/sananawaz/Documents/playright-mag/test-data/test-file.txt");
+    const filePath = path.join(__dirname, "..", "..", "test-data", "test-file.txt");
+    await page.locator("//input[@name='upload_file']").setInputFiles(filePath);
 
     await page.locator("//input[@data-qa='submit-button']").click();
 
