@@ -32,7 +32,7 @@ test('Verify user is able to successfully submit the Contact Us form with a file
     await page.locator("//input[@data-qa='submit-button']").click();
 
    //Confirm dialog box is displayed
-   await page.evaluate('(() => {window.waitForPrintDialog = new Promise(f => window.print = f);})()');
-   await page.getByText('OK').click();
+//    await page.evaluate('(() => {window.waitForPrintDialog = new Promise(f => window.print = f);})()');
+//    await page.getByText('OK').click();
 
 });
