@@ -1,4 +1,3 @@
-import { Assert } from 'node:assert';
 import path from 'node:path';
 const {test, expect} = require('@playwright/test');
 
@@ -19,7 +18,7 @@ test('Verify user is able to successfully submit the Contact Us form with a file
 
     await expect(page.getByText("GET IN TOUCH")).toBeVisible();
 
-    //Known flakiness: third party advertisement
+    //Known flakiness: third party advertisements
     
     //xpath to help locate the form fields
     await page.locator("//input[@data-qa='name']").fill("Sana");
@@ -30,7 +29,7 @@ test('Verify user is able to successfully submit the Contact Us form with a file
 
     await page.locator("//textarea[@data-qa='message']").fill("This is a test message for form submission");
 
-    //Aware that the path is only for my mac and need to create a path that the test can run on anyone's machine
+    //Create path for the file, for the file upload
     const filePath = path.join(__dirname, "..", "..", "test-data", "test-file.txt");
     await page.locator("//input[@name='upload_file']").setInputFiles(filePath);
 
