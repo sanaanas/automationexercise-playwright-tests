@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test"
+test.describe.configure({ mode: 'serial' }); //crashing the email creation because more than 1 worker running at the same time
 
 const email = `jane.${Date.now()}@example.com`;
 const password = "Password";
@@ -60,8 +61,6 @@ test ("Missing email parameter", async ({request}) =>
     const res = await request.post("https://automationexercise.com/api/verifyLogin", { form: loginDetails });
 
     const resbody = await res.json()
-
-    console.log(resbody);
 
     //false pass on status: check responseCode in the body - a status of 200 still give 400 in the body
     expect(res.status()).toBe(200);
